@@ -1,0 +1,2 @@
+- [x] Understand the codebase and document 02_Initial_Understanding ✅ 2026-07-10
+- [ ] Parse the original code by eye and make sure I know everything that is happening📅 2026-07-11 
