@@ -1,12 +1,15 @@
-# Implementation Plan - Structure Generator Module
+# Implementation Plan: Structure Generator Module
 
-**Goal**: Build a complete, modular, interactive **Structure Generator** (Step 1) UI form and connect it with Pinia state and Python backend structure creation script (`Script_Gen.py`).
+- **Status**: Ready for Development
+- **Target Branch**: `feature/generator-ui`
+- **Related Nodes**: [[DopeTMD_Hub]], [[AGENT_RULES]], [[VIEW_STUBS]]
 
 ---
 
-## 1. Requirements Overview
+## 1. Goal & Requirements
+Build a complete, modular, interactive **Structure Generator** (Step 1) UI form and connect it with Pinia state and the Python backend structure creation script (`Script_Gen.py`).
 
-The Generator module must allow users to configure:
+### User Configuration Inputs:
 1. **Lattice Dimensions ($n \times n$)**: Select between $4 \times 4$ ($12.64Å \times 21.10Å$) or $7 \times 7$ ($22.07Å \times 25.00Å$) hexagonal supercells.
 2. **Base Metal (Metal 1)**: Choice of transition metals (Molybdenum `Mo`, Tungsten `W`).
 3. **Substitutional Metal / Dopant (Metal 2)**: Choice of dopant element (Niobium `Nb`, Rhenium `Re`, Tantalum `Ta`).
@@ -17,9 +20,9 @@ The Generator module must allow users to configure:
 
 ---
 
-## 2. Component Breakdown
+## 2. Modular Component Plan
 
-To maintain modularity (as mandated in `AGENT_RULES.md`), `GeneratorView.vue` will be composed of:
+In accordance with [[AGENT_RULES]], components will be modularly structured:
 
 ```text
 src/
@@ -27,8 +30,7 @@ src/
 │   ├── common/
 │   │   ├── ViewHeader.vue            # Reusable step header
 │   │   ├── Card.vue                  # Styled card wrapper
-│   │   ├── ConsoleLog.vue            # Terminal preview for generated .py script
-│   │   └── ElementBadge.vue          # Color-coded elemental pill
+│   │   └── ConsoleLog.vue            # Terminal preview for generated .py script
 │   └── generator/
 │       ├── LatticeConfigCard.vue     # Lattice dimension & mode select
 │       ├── ElementSelectorCard.vue   # Metal1, Metal2, Chalcogen selectors
@@ -39,7 +41,8 @@ src/
 
 ---
 
-## 3. Pinia Store Data Contract
+## 3. Data Contract & Pinia State
+The input state will be managed in `useSimulationStore`:
 
 ```typescript
 export interface GeneratorState {
@@ -53,11 +56,3 @@ export interface GeneratorState {
   generatedFiles: string[];
 }
 ```
-
----
-
-## 4. Verification & Testing Plan
-
-1. **Unit & Type Checks**: Run `npm run build` (`vue-tsc -b`) to verify strict prop interfaces.
-2. **Form Interaction**: Test state synchronization across components via Pinia devtools.
-3. **Backend Dry Run**: Verify parameters map correctly to `Script_Gen.py` function signatures (`create_random_structures`, `create_sweep_structures`).
